@@ -1,47 +1,193 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151515"><title>راه‌باز | مرورگر شخصی</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--orange:#ff7417;--dark:#151515;--ink:#202124;--muted:#858585;--line:#ececec;font-family:Vazirmatn,Tahoma,Arial,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{background:radial-gradient(circle at 12% 10%,#ff741726,transparent 28%),#151515;color:var(--ink);font-family:inherit}.hidden{display:none!important}button,input{font:inherit}
-.auth-wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 16px}.auth-card{width:min(950px,100%);min-height:570px;background:white;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 28px 90px #0008;direction:ltr}
-.art{position:relative;overflow:hidden;background:linear-gradient(145deg,#ff963f,#f36a10 55%,#c94a00);color:#fff;padding:36px;direction:rtl;display:flex;flex-direction:column;justify-content:space-between;min-height:570px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:23px}.mark{width:44px;height:44px;border-radius:15px;background:#fff;color:#ed650b;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 25px #9d390544}.orbit{position:absolute;width:300px;height:300px;border:1px solid #ffffff55;border-radius:50%;left:50%;top:46%;transform:translate(-50%,-50%);box-shadow:0 0 0 32px #ffffff10,0 0 0 68px #ffffff0b}.orbit:before,.orbit:after{content:"";position:absolute;inset:38px;border:1px solid #ffffff55;border-radius:50%}.orbit:after{inset:90px}.globe{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font:900 112px Georgia;color:#ffffffdf}.art-copy{position:relative;z-index:1;margin-top:auto}.art-copy h2{font-size:34px;line-height:1.5;margin:0 0 8px}.art-copy p{color:#fffde0;font-size:14px;margin:0}.art-foot{font:10px Arial;letter-spacing:2px;opacity:.8;direction:ltr;margin-top:35px}
-.form-side{padding:55px;display:flex;flex-direction:column;justify-content:center;direction:rtl}.eyebrow{color:#e96811;font-size:12px;font-weight:800;margin-bottom:12px}.form-side h1{font-size:30px;margin:0 0 10px;font-weight:900}.sub{font-size:13px;color:#858585;line-height:2;margin:0 0 30px}.form-side label{font-size:12px;font-weight:700;margin-bottom:9px}.password{height:54px;border:1px solid #ddd;border-radius:13px;padding:0 14px;display:flex;align-items:center;gap:9px}.password:focus-within{border-color:var(--orange);box-shadow:0 0 0 4px #ff74171b}.password input{border:0;outline:0;min-width:0;flex:1}.password button{border:0;background:none;color:#888;cursor:pointer}.primary{height:52px;border:0;border-radius:12px;background:var(--orange);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #ff741733}.primary:hover{background:#e95e08}.login-form .primary{width:100%;margin-top:16px}.error{min-height:25px;color:#c62828;font-size:12px;padding-top:7px}.form-foot{border-top:1px solid #eee;padding-top:17px;color:#999;font-size:11px;margin-top:12px}
-.shell{min-height:100vh;background:#f5f5f6;display:grid;grid-template-columns:250px 1fr}.sidebar{background:#17181b;color:white;padding:28px 18px;display:flex;flex-direction:column;min-height:100vh}.sidebrand{display:flex;align-items:center;gap:12px;padding:0 8px 35px}.sidebrand .mark{background:var(--orange);color:white}.sidebrand b{display:block;font-size:18px}.sidebrand small{color:#999;font-size:11px}.side-label{font-size:11px;color:#777;padding:0 12px 12px}.nav{display:flex;flex-direction:column;gap:7px}.nav a{color:#c8c8c8;text-decoration:none;padding:13px 14px;border-radius:11px;font-size:13px}.nav a.active{background:#ff74171c;color:#ff9b58;border:1px solid #ff741733}.side-bottom{margin-top:auto}.status{border:1px solid #ffffff18;border-radius:13px;padding:13px;color:#ddd;font-size:12px;line-height:2}.status small{display:block;color:#999}.logout{width:100%;margin-top:12px;background:#292a2d;color:#eee;border:0;border-radius:10px;padding:12px;cursor:pointer}.version{color:#666;font:10px Arial;letter-spacing:2px;padding:20px 8px 0}
-.main{min-width:0;padding:0 42px 50px}.topbar{height:76px;border-bottom:1px solid #e9e9eb;display:flex;align-items:center;justify-content:space-between;color:#888;font-size:12px}.crumb b{color:#ccc;padding:0 10px}.private{background:white;border:1px solid #eee;border-radius:30px;padding:9px 14px;color:#555}.private i{display:inline-block;width:7px;height:7px;background:#25ad68;border-radius:50%;margin-left:7px}
-.welcome{padding:54px 0 30px;display:flex;justify-content:space-between;align-items:center}.welcome small{color:#e96811;font:11px Arial;letter-spacing:2px}.welcome h1{font-size:32px;margin:12px 0 8px}.welcome p{margin:0;color:#888;font-size:14px}.emblem{width:115px;height:115px;border-radius:50%;border:1px solid #ff74174c;display:grid;place-items:center;color:var(--orange);font-size:55px;box-shadow:0 0 0 14px #ff74170c,0 0 0 29px #ff741707}
-.address-card{background:#fff;border:1px solid #ececef;border-radius:20px;padding:25px;box-shadow:0 12px 35px #20212408}.address-head{display:flex;align-items:center;gap:13px;margin-bottom:22px}.address-icon{width:42px;height:42px;border-radius:13px;background:#fff0e5;color:#e96811;display:grid;place-items:center;font-size:22px}.address-head b{display:block;font-size:15px}.address-head small{display:block;color:#999;font-size:11px;margin-top:4px}.address-form{display:flex;gap:10px;background:#f7f7f8;border:1px solid #e8e8e9;border-radius:13px;padding:7px;direction:ltr}.address-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 10px;font:14px Arial}.address-form .primary{padding:0 22px;white-space:nowrap}.hint{font-size:11px;color:#a0a0a0;margin-top:14px;line-height:1.9}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.feature{background:white;border:1px solid #eee;border-radius:16px;padding:18px}.feature strong{font-size:13px;display:block;margin-bottom:7px}.feature span{font-size:11px;color:#999}
-@media(max-width:760px){.auth-card{grid-template-columns:1fr;max-width:470px}.art{min-height:235px;padding:23px}.art .orbit,.art .globe{display:none}.art-copy{margin-top:38px}.art-copy h2{font-size:25px}.art-foot{margin-top:20px}.form-side{padding:30px 25px}.shell{grid-template-columns:1fr}.sidebar{min-height:auto;padding:15px;display:block}.sidebrand{padding:0 5px 12px}.side-label,.nav,.side-bottom{display:none}.main{padding:0 17px 35px}.topbar{height:60px}.welcome{padding:35px 0 23px}.welcome h1{font-size:25px}.emblem{width:70px;height:70px;font-size:34px}.address-card{padding:17px}.address-form{flex-wrap:wrap}.address-form input{min-height:42px}.address-form .primary{width:100%}.features{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f36a10">
+  <title>راه‌باز | مرورگر وب خصوصی</title>
+  <style>
+    :root{--orange:#f36a10;--orange2:#ff8a35;--ink:#171717;--muted:#777;--line:#ece8e3;--paper:#fff;--bg:#f6f4f1;--green:#1f9d68}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 5%,#fff0e5 0,transparent 32%),var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer} .hidden{display:none!important}
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(460px,100%);background:#fff;border:1px solid #eee7e0;border-radius:26px;box-shadow:0 24px 70px #31201014;overflow:hidden}
+    .login-art{padding:30px 30px 25px;color:white;background:linear-gradient(135deg,#171717 5%,#29231e 55%,#f36a10 100%);position:relative;overflow:hidden}.login-art:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff2a;border-radius:50%;left:-70px;top:-100px;box-shadow:0 0 0 24px #ffffff0b,0 0 0 48px #ffffff08}
+    .brand-mark{width:48px;height:48px;border-radius:16px;background:#fff;color:var(--orange);display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 8px 20px #0002}.login-art h1{font-size:31px;margin:17px 0 8px;letter-spacing:-1px}.login-art p{margin:0;color:#ffffffc9;font-size:13px;line-height:2}
+    .login-body{padding:28px 30px 30px}.field-label{display:block;font-size:13px;font-weight:700;margin:0 0 10px}.password-wrap{display:flex;gap:8px}.password-wrap input,.address-input{width:100%;border:1px solid #e6e0da;background:#fbfaf9;border-radius:13px;padding:14px 15px;outline:none;transition:.2s}.password-wrap input:focus,.address-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f36a1017}
+    .primary{border:0;color:#fff;background:linear-gradient(135deg,var(--orange),#ff8a35);border-radius:13px;padding:13px 20px;font-weight:700;box-shadow:0 8px 18px #f36a1030}.primary:hover{filter:brightness(1.04);transform:translateY(-1px)}.login-submit{width:100%;margin-top:14px}.error{font-size:12px;color:#c0392b;min-height:20px;margin:9px 0 0}.private-note{font-size:11px;color:#888;margin-top:19px;line-height:1.9}
+    .app-shell{min-height:100vh;display:flex;flex-direction:column}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,38px);gap:15px}.brand{display:flex;align-items:center;gap:12px}.brand .brand-mark{width:39px;height:39px;border-radius:13px;font-size:20px;background:var(--ink);color:#fff}.brand-name{font-weight:900;font-size:19px}.brand-sub{font-size:10px;color:#999;margin-top:4px}.top-actions{display:flex;align-items:center;gap:10px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #e7e3de;background:#fbfaf8;border-radius:999px;padding:8px 12px;font-size:11px;color:#666}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #1f9d6817}.ghost{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 13px;color:#555;font-size:12px}.ghost:hover{border-color:#ffc49e;color:#c65a12}
+    .main{width:min(1220px,100%);margin:0 auto;padding:28px 22px 18px;flex:1;display:flex;flex-direction:column;gap:16px}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.welcome h2{margin:0;font-size:22px}.welcome p{margin:8px 0 0;color:#888;font-size:12px;line-height:1.9}.address-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 6px 20px #21180c05}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.address-form{display:flex;gap:8px;flex:1;min-width:240px}.address-input{direction:ltr;text-align:left;min-width:120px;padding:12px 14px}.tool-btn{width:42px;height:42px;border:1px solid #e9e3dd;background:#fff;border-radius:12px;color:#4c4c4c;font-size:16px}.tool-btn:hover{border-color:#ffc49e;color:var(--orange)}.go-btn{height:42px;padding:0 23px}.address-hint{font-size:10px;color:#999;margin:10px 4px 0;line-height:1.8}
+    .browser-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #21180c08;min-height:480px;display:flex;flex-direction:column;flex:1}.browser-head{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);font-size:11px;color:#888}.browser-dots{display:flex;gap:5px}.browser-dots i{width:8px;height:8px;border-radius:50%;background:#e9e4de}.browser-status{display:flex;align-items:center;gap:7px}.frame-wrap{position:relative;flex:1;min-height:430px;background:#fff}.browser-frame{display:block;width:100%;height:100%;min-height:430px;border:0;background:#fff}.home-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(145deg,#fff 35%,#fff8f3)}.home-inner{max-width:520px}.home-symbol{margin:auto;width:76px;height:76px;border-radius:26px;background:linear-gradient(135deg,#191919,#37302b);color:var(--orange2);display:grid;place-items:center;font-size:38px;box-shadow:0 15px 35px #21180c17}.home-inner h3{font-size:21px;margin:20px 0 8px}.home-inner p{font-size:12px;color:#888;line-height:2;margin:0}.quick-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:19px}.quick{border:1px solid #eee5dd;background:white;border-radius:999px;padding:8px 13px;color:#555;font-size:11px}
+    .footer{padding:0 22px 18px;text-align:center;font-size:10px;color:#a39c95;line-height:1.8}.notice{background:#fff8f1;border:1px solid #ffe2cc;color:#87512c;border-radius:13px;padding:10px 13px;font-size:11px;line-height:1.9}
+    @media(max-width:700px){.topbar{height:62px}.pill{display:none}.main{padding:18px 12px}.welcome{display:block}.welcome h2{font-size:19px}.address-form{order:-1;flex-basis:100%}.toolbar{gap:6px}.tool-btn{width:38px;height:39px}.go-btn{height:39px;padding:0 17px}.browser-card{min-height:55vh}.frame-wrap,.browser-frame{min-height:55vh}.login-body{padding:23px}.login-art{padding:25px}.brand-sub{display:none}}
+  </style>
 </head>
 <body>
-<main id="login" class="auth-wrap">
- <section class="auth-card">
-  <div class="art"><div class="brand"><span class="mark">ر</span> راه‌باز</div><div class="orbit"></div><div class="globe">R</div><div class="art-copy"><h2>راهت به وب<br>باز است.</h2><p>یک فضای ساده، مرتب و شخصی برای وب‌گردی.</p></div><div class="art-foot">PERSONAL WEB SPACE / RAHBAZ</div></div>
-  <div class="form-side"><div class="eyebrow">● &nbsp; خوش آمدی</div><h1>ورود به راه‌باز</h1><p class="sub">برای ورود به فضای شخصی خودت، رمز عبور را وارد کن.</p>
-   <form id="loginForm" class="login-form"><label for="password">رمز عبور</label><div class="password"><input id="password" type="password" placeholder="رمز عبور خود را وارد کن" required autocomplete="current-password"><button type="button" id="toggle">◉</button></div><button class="primary" type="submit">ورود به حساب &nbsp; ←</button></form>
-   <div id="error" class="error"></div><div class="form-foot">▣ &nbsp; این فضا برای استفاده شخصی طراحی شده است.</div>
-  </div>
- </section>
-</main>
-<div id="browser" class="shell hidden">
- <aside class="sidebar"><div class="sidebrand"><span class="mark">ر</span><div><b>راه‌باز</b><small>مرورگر شخصی</small></div></div><div class="side-label">فضای مرورگر</div><nav class="nav"><a class="active" href="#home">⌂ &nbsp; صفحه اصلی</a><a href="#bookmarks">☆ &nbsp; نشانک‌ها</a><a href="#history">◷ &nbsp; تاریخچه</a></nav><div class="side-bottom"><div class="status">● &nbsp; نسخه آزمایشی<small>موتور مرورگر هنوز متصل نیست</small></div><button id="logout" class="logout">↪ &nbsp; خروج از حساب</button><div class="version">RAHBAZ / V1.3</div></div></aside>
- <main class="main" id="home"><header class="topbar"><div class="crumb">راه‌باز <b>/</b> <strong>صفحه اصلی</strong></div><div class="private"><i></i> فضای شخصی</div></header>
-  <section class="welcome"><div><small>PERSONAL WEB BROWSER</small><h1>سلام، خوش اومدی<span style="color:#ff7417">.</span></h1><p>آدرس وب‌سایت موردنظرت رو وارد کن و از اینجا شروع کن.</p></div><div class="emblem">ر</div></section>
-  <section class="address-card"><div class="address-head"><div class="address-icon">↗</div><div><b>کجا می‌خوای بری؟</b><small>آدرس کامل وب‌سایت را وارد کن</small></div></div><form id="urlForm" class="address-form"><input id="url" type="text" placeholder="example.com" inputmode="url" required><button class="primary" type="submit">باز کردن سایت &nbsp; ←</button></form><div class="hint">ⓘ &nbsp; موتور پروکسی هنوز متصل نشده است؛ این نسخه فعلاً ظاهر و ورود امن را فراهم می‌کند.</div></section>
-  <section class="features"><div class="feature"><strong>فضای شخصی</strong><span>ورود با رمز عبور</span></div><div class="feature"><strong>طراحی واکنش‌گرا</strong><span>مناسب کامپیوتر و موبایل</span></div><div class="feature"><strong>اتصال امن</strong><span>نشست ورود محافظت‌شده</span></div></section>
- </main>
-</div>
-<script>
-const $=s=>document.querySelector(s), login=$("#login"), browser=$("#browser");
-async function refresh(){try{const r=await fetch("/api/session");const d=await r.json();login.classList.toggle("hidden",d.authenticated);browser.classList.toggle("hidden",!d.authenticated)}catch{ $("#error").textContent="ارتباط با سرور برقرار نشد.";}}
-$("#toggle").addEventListener("click",()=>{$("#password").type=$("#password").type==="password"?"text":"password"});
-$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();$("#error").textContent="";try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("#password").value})});if(!r.ok){$("#error").textContent="رمز ورود اشتباه است.";return;}$("#password").value="";await refresh()}catch{$("#error").textContent="خطا در اتصال به سرور."}});
-$("#logout").addEventListener("click",async()=>{await fetch("/api/logout",{method:"POST"});await refresh()});
-$("#urlForm").addEventListener("submit",e=>{e.preventDefault();alert("موتور پروکسی هنوز متصل نشده است؛ در این نسخه سایت باز نمی‌شود.")});
-refresh();
-</script>
-</body></html>
+  <section id="loginView" class="login-wrap hidden">
+    <div class="login-card">
+      <div class="login-art"><div class="brand-mark">ر</div><h1>راه‌باز</h1><p>مرورگر وب خصوصی تو<br>یک مسیر ساده برای بازکردن صفحات عمومی وب</p></div>
+      <form id="loginForm" class="login-body">
+        <label class="field-label" for="password">رمز ورود راه‌باز</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="رمز اختصاصی خودت را وارد کن" required>
+        <button class="primary login-submit" type="submit">ورود به راه‌باز</button>
+        <div id="loginError" class="error" role="alert"></div>
+        <div class="private-note">این سرویس خصوصی است. رمز را در اختیار دیگران قرار نده.</div>
+      </form>
+    </div>
+  </section>
+
+  <section id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">ر</div><div><div class="brand-name">راه‌باز</div><div class="brand-sub">PRIVATE WEB BROWSER</div></div></div>
+      <div class="top-actions"><span class="pill"><span class="dot"></span> اتصال به سرور راه‌باز</span><button id="logoutBtn" class="ghost" type="button">خروج امن</button></div>
+    </header>
+    <main class="main">
+      <div class="welcome"><div><h2>به راه‌باز خوش آمدی</h2><p>آدرس سایت موردنظرت را وارد کن و دکمه ورود را بزن.</p></div></div>
+      <section class="address-card">
+        <div class="toolbar">
+          <button id="backBtn" class="tool-btn" type="button" title="قبلی">→</button>
+          <button id="forwardBtn" class="tool-btn" type="button" title="بعدی">←</button>
+          <button id="reloadBtn" class="tool-btn" type="button" title="بارگذاری دوباره">↻</button>
+          <form id="urlForm" class="address-form">
+            <input id="urlInput" class="address-input" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" aria-label="آدرس سایت">
+            <button class="primary go-btn" type="submit">ورود</button>
+          </form>
+          <button id="homeBtn" class="tool-btn" type="button" title="خانه">⌂</button>
+        </div>
+        <div class="address-hint">آدرس را با دامنه کامل وارد کن؛ مثلاً https://example.com</div>
+      </section>
+      <section class="browser-card">
+        <div class="browser-head"><span class="browser-dots"><i></i><i></i><i></i></span><span id="browserStatus" class="browser-status">آماده برای بازکردن سایت</span></div>
+        <div class="frame-wrap">
+          <div id="homeScreen" class="home-screen"><div class="home-inner"><div class="home-symbol">ر</div><h3>وب را با راه‌باز مرور کن</h3><p>یک آدرس وارد کن تا صفحه از طریق سرور راه‌باز دریافت شود. برخی سایت‌های پویا یا دارای ورود پیچیده ممکن است کامل کار نکنند.</p><div class="quick-links"><button class="quick" data-url="https://example.com" type="button">Example</button><button class="quick" data-url="https://www.wikipedia.org" type="button">Wikipedia</button><button class="quick" data-url="https://www.mozilla.org" type="button">Mozilla</button></div></div></div>
+          <iframe id="browserFrame" class="browser-frame hidden" title="صفحه وب از مسیر راه‌باز" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </section>
+      <div class="notice">راه‌باز فعلاً یک پروکسی وب برای صفحات HTTP/HTTPS عمومی است، نه VPN کامل دستگاه. ورود به حساب‌های حساس، پرداخت و بانکداری را در این نسخه انجام نده.</div>
+    </main>
+    <footer class="footer">Rahbaz Web Gateway · اتصال به مقصدهای محلی و شبکه‌های خصوصی مسدود است.</footer>
+  </section>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const loginView = $('#loginView');
+    const appView = $('#appView');
+    const frame = $('#browserFrame');
+    const homeScreen = $('#homeScreen');
+    const input = $('#urlInput');
+    const statusText = $('#browserStatus');
+    let historyItems = [];
+    let historyIndex = -1;
+    let currentUrl = '';
+
+    function showLogin(message = '') {
+      appView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      $('#loginError').textContent = message;
+      $('#password').focus();
+    }
+    function showApp() {
+      loginView.classList.add('hidden');
+      appView.classList.remove('hidden');
+    }
+    function normalizeUrl(value) {
+      let address = value.trim();
+      if (!address) throw new Error('اول آدرس سایت را وارد کن.');
+      if (!/^https?:\/\//i.test(address)) address = 'https://' + address;
+      const parsed = new URL(address);
+      if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('فقط آدرس‌های http و https مجاز هستند.');
+      return parsed.href;
+    }
+    function proxyAddress(url) {
+      return '/api/proxy?url=' + encodeURIComponent(url);
+    }
+    function loadUrl(value, addHistory = true) {
+      let url;
+      try { url = normalizeUrl(value); }
+      catch (error) { statusText.textContent = error.message; return; }
+      if (addHistory) {
+        if (historyItems[historyIndex] !== url) {
+          historyItems = historyItems.slice(0, historyIndex + 1);
+          historyItems.push(url);
+          historyIndex = historyItems.length - 1;
+        }
+      }
+      currentUrl = url;
+      input.value = url;
+      frame.classList.remove('hidden');
+      homeScreen.classList.add('hidden');
+      statusText.textContent = 'در حال دریافت صفحه از سرور…';
+      frame.src = proxyAddress(url);
+      updateNavButtons();
+    }
+    function updateNavButtons() {
+      $('#backBtn').disabled = historyIndex <= 0;
+      $('#forwardBtn').disabled = historyIndex >= historyItems.length - 1;
+      $('#backBtn').style.opacity = historyIndex <= 0 ? '.45' : '1';
+      $('#forwardBtn').style.opacity = historyIndex >= historyItems.length - 1 ? '.45' : '1';
+    }
+
+    $('#loginForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button');
+      button.disabled = true; button.textContent = 'در حال ورود…';
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: $('#password').value })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'ورود انجام نشد.');
+        $('#password').value = '';
+        showApp();
+      } catch (error) { $('#loginError').textContent = error.message; }
+      finally { button.disabled = false; button.textContent = 'ورود به راه‌باز'; }
+    });
+
+    $('#urlForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      statusText.textContent = '';
+      loadUrl(input.value, true);
+    });
+    $('#backBtn').addEventListener('click', () => {
+      if (historyIndex > 0) { historyIndex -= 1; loadUrl(historyItems[historyIndex], false); }
+    });
+    $('#forwardBtn').addEventListener('click', () => {
+      if (historyIndex < historyItems.length - 1) { historyIndex += 1; loadUrl(historyItems[historyIndex], false); }
+    });
+    $('#reloadBtn').addEventListener('click', () => { if (currentUrl) loadUrl(currentUrl, false); });
+    $('#homeBtn').addEventListener('click', () => {
+      currentUrl = ''; input.value = ''; frame.src = 'about:blank'; frame.classList.add('hidden'); homeScreen.classList.remove('hidden'); statusText.textContent = 'آماده برای بازکردن سایت';
+    });
+    $('#logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' }).catch(() => {});
+      historyItems = []; historyIndex = -1; currentUrl = '';
+      frame.src = 'about:blank'; showLogin();
+    });
+    document.querySelectorAll('[data-url]').forEach((button) => button.addEventListener('click', () => loadUrl(button.dataset.url, true)));
+    frame.addEventListener('load', () => {
+      if (currentUrl) statusText.textContent = 'درخواست صفحه ارسال شد';
+    });
+    window.addEventListener('message', (event) => {
+      if (event.source !== frame.contentWindow || event.data?.type !== 'rahbaz-location') return;
+      if (typeof event.data.url !== 'string') return;
+      currentUrl = event.data.url;
+      input.value = currentUrl;
+      if (historyItems[historyIndex] !== currentUrl) {
+        historyItems = historyItems.slice(0, historyIndex + 1);
+        historyItems.push(currentUrl);
+        historyIndex = historyItems.length - 1;
+      }
+      statusText.textContent = 'صفحه دریافت شد';
+      updateNavButtons();
+    });
+
+    (async function init() {
+      try {
+        const response = await fetch('/api/session');
+        const session = await response.json();
+        if (session.authenticated) showApp(); else showLogin();
+      } catch { showLogin('ارتباط با سرور برقرار نشد. صفحه را دوباره بارگذاری کن.'); }
+    })();
+  </script>
+</body>
+</html>

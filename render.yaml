@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: rahbaz-personal
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: ACCESS_PASSWORD
+        sync: false

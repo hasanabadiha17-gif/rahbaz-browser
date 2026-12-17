@@ -1,16 +1,20 @@
 {
-  "name": "rahbaz-personal-browser",
-  "version": "1.3.0",
+  "name": "rahbaz-browser",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
+  "description": "Private, password-protected web gateway for public HTTP/HTTPS pages",
+  "engines": {
+    "node": ">=22.0.0 <25.0.0"
+  },
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "@fastify/static": "^7.0.4",
-    "fastify": "^4.28.1"
-  },
-  "engines": {
-    "node": ">=20"
+    "@fastify/static": "11.0.0",
+    "cheerio": "1.2.0",
+    "fastify": "5.12.10",
+    "ipaddr.js": "2.5.0",
+    "undici": "7.30.5"
   }
 }

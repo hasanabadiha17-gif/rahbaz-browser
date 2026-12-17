@@ -9,3 +9,5 @@ services:
     envVars:
       - key: ACCESS_PASSWORD
         sync: false
+      - key: SESSION_SECRET
+        generateValue: true
